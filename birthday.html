@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday, Babeeyy 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F2A7C3;
+    --pink-deep: #E07FA0;
+    --pink-light: #FDE8F0;
+    --pink-pale: #FFF0F5;
+    --maroon: #7B1D3A;
+    --maroon-mid: #A63255;
+    --maroon-light: #C45478;
+    --blue: #5B9BD5;
+    --blue-light: #A8C8E8;
+    --blue-pale: #EAF2FA;
+    --white: #FFFBFD;
+    --text-dark: #3A1020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--pink-pale);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ========== LOCK SCREEN ========== */
+  #lockScreen {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #1a0010 0%, #3d0825 30%, #6b1040 60%, #2c0a1e 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #lockScreen.unlocking {
+    opacity: 0; transform: scale(1.05) translateY(-30px);
+    pointer-events: none;
+  }
+
+  .lock-petals {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .lock-petal {
+    position: absolute;
+    width: 8px; height: 18px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.15;
+    animation: floatPetal linear infinite;
+  }
+
+  @keyframes floatPetal {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .lock-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--pink-light);
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    text-align: center;
+  }
+  .lock-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--pink);
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+  }
+
+  .lock-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+
+  .pin-display {
+    display: flex; gap: 16px; margin-bottom: 2rem;
+  }
+  .pin-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    background: transparent;
+    transition: all 0.2s ease;
+  }
+  .pin-dot.filled {
+    background: var(--pink);
+    box-shadow: 0 0 10px var(--pink);
+  }
+  .pin-dot.error {
+    border-color: #ff6b6b;
+    background: #ff6b6b;
+    animation: shake 0.4s ease;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}
+    60%{transform:translateX(-4px);}
+    80%{transform:translateX(4px);}
+  }
+
+  .keypad {
+    display: grid; grid-template-columns: repeat(3, 64px);
+    gap: 14px;
+  }
+  .key {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(242,167,195,0.35);
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    backdrop-filter: blur(4px);
+  }
+  .key:hover { background: rgba(242,167,195,0.2); border-color: var(--pink); }
+  .key:active { transform: scale(0.9); background: rgba(242,167,195,0.35); }
+  .key.empty { border: none; background: none; cursor: default; }
+  .key.del { font-size: 1rem; }
+
+  .pin-hint {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(242,167,195,0.5);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  /* ========== BOUQUET SCREEN ========== */
+  #bouquetScreen {
+    position: fixed; inset: 0;
+    background: linear-gradient(160deg, #fff0f5 0%, #fde8f0 40%, #eaf2fa 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 900;
+    opacity: 0; pointer-events: none;
+    transition: opacity 1s ease;
+  }
+  #bouquetScreen.visible {
+    opacity: 1; pointer-events: all;
+  }
+  #bouquetScreen.blooming {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    pointer-events: none;
+  }
+
+  .bouquet-label {
+    font-family: 'Dancing Script', cursive;
+    color: var(--maroon);
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    margin-bottom: 0.4rem;
+    text-align: center;
+  }
+  .bouquet-hint {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon-light);
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: 0.12em;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    opacity: 0.8;
+    animation: hintBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes hintBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+
+  #bouquetSVG {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    filter: drop-shadow(0 20px 40px rgba(224,127,160,0.3));
+    width: min(380px, 90vw);
+    height: auto;
+  }
+  #bouquetSVG:hover { transform: scale(1.03) rotate(1deg); }
+  #bouquetSVG:active { transform: scale(0.97); }
+
+  /* ========== BLOOM OVERLAY ========== */
+  #bloomOverlay {
+    position: fixed; inset: 0;
+    z-index: 950;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #bloomOverlay.active { opacity: 1; }
+
+  .bloom-petal-fly {
+    position: absolute;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: bloomFly ease-out forwards;
+  }
+  @keyframes bloomFly {
+    0% { transform: translate(0,0) rotate(0deg) scale(0); opacity: 1; }
+    60% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(var(--ts)); }
+  }
+
+  .burst-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
+    animation: burstExpand 0.8s ease-out forwards;
+  }
+  @keyframes burstExpand {
+    0% { transform: scale(0); opacity: 0.8; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  /* ========== LETTER SCREEN ========== */
+  #letterScreen {
+    position: fixed; inset: 0;
+    background: linear-gradient(150deg, #ffdcea 0%, #fbcedf 50%, #ffc5db 100%);
+    background-attachment: local;
+    z-index: 800;
+    opacity: 0; pointer-events: none;
+    overflow-y: auto;
+    transition: opacity 1.2s ease;
+  }
+  #letterScreen.visible {
+    opacity: 1; pointer-events: all;
+  }
+
+  /* Floating petals bg */
+  .bg-petals { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .bg-petal {
+    position: absolute;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0;
+    animation: bgPetalFall linear infinite;
+  }
+  @keyframes bgPetalFall {
+    0% { opacity: 0; transform: translateY(-60px) rotate(0deg); }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.12; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(540deg); }
+  }
+
+  .letter-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  .letter-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .header-flowers {
+    font-size: 2.2rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+    animation: headerPop 1s ease;
+  }
+  @keyframes headerPop { 0%{transform:scale(0.5);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+
+  .letter-header h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--maroon);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .letter-header p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon-light);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 2rem 0;
+    opacity: 0.6;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--pink-deep), transparent);
+  }
+  .divider span { font-size: 1.2rem; }
+
+  /* Photo grid */
+  .photo-section {
+    margin: 2rem 0;
+  }
+  .photo-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon);
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .photo-slot {
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    border: 2px dashed rgba(224,127,160,0.4);
+    background: linear-gradient(135deg, #fde8f0 0%, #fff5f8 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative; overflow: hidden;
+  }
+  .photo-slot:hover {
+    border-color: var(--pink-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(224,127,160,0.25);
+  }
+  .photo-slot input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .photo-slot img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 14px;
+  }
+  .photo-slot .slot-icon { font-size: 1.8rem; z-index: 1; }
+  .photo-slot .slot-text {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon-light);
+    font-size: 0.75rem;
+    text-align: center;
+    z-index: 1;
+    font-style: italic;
+  }
+  .photo-note {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-left: 3px solid var(--pink-deep);
+    background: rgba(255, 245, 248, 0.8);
+    border-radius: 0 16px 16px 0;
+    display: grid;
+    gap: 0.85rem;
+    justify-items: center;
+    text-align: center;
+  }
+  .photo-note-image {
+    width: min(220px, 100%);
+    aspect-ratio: 4 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(224,127,160,0.22);
+  }
+  .photo-note-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-note-text {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Music player */
+  .music-player {
+    margin: 2rem 0;
+    background: linear-gradient(135deg, rgba(123,29,58,0.08) 0%, rgba(91,155,213,0.08) 100%);
+    border: 1px solid rgba(224,127,160,0.3);
+    border-radius: 20px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    backdrop-filter: blur(8px);
+  }
+  .music-player #youtube-player {
+    box-shadow: 0 4px 15px rgba(123,29,58,0.2);
+  }
+  .music-vinyl {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: conic-gradient(#3d0825, #7b1d3a, #a63255, #e07fa0, #7b1d3a, #3d0825);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    animation: vinylSpin 4s linear infinite paused;
+    box-shadow: 0 4px 15px rgba(123,29,58,0.3);
+  }
+  .music-vinyl.playing { animation-play-state: running; }
+  @keyframes vinylSpin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .vinyl-center {
+    width: 18px; height: 18px;
+    background: var(--pink-pale);
+    border-radius: 50%;
+  }
+  .music-info { flex: 1; }
+  .music-title {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .music-artist {
+    font-family: 'Lato', sans-serif;
+    color: var(--maroon-light);
+    font-size: 0.8rem;
+  }
+  .music-lyric {
+    font-family: 'Dancing Script', cursive;
+    color: var(--maroon);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 4px;
+    opacity: 0.85;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .music-lyric.fading {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  .music-time {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon-light);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+  .music-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--maroon);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .music-btn:hover { background: var(--maroon-mid); transform: scale(1.05); }
+  .music-bars {
+    display: flex; gap: 3px; align-items: flex-end; height: 20px;
+  }
+  .music-bar {
+    width: 3px;
+    background: var(--pink-deep);
+    border-radius: 2px;
+    animation: barBounce 0.8s ease-in-out infinite paused;
+  }
+  .music-bar:nth-child(2){ animation-delay:0.15s; }
+  .music-bar:nth-child(3){ animation-delay:0.3s; }
+  .music-bar.active { animation-play-state: running; }
+  @keyframes barBounce {
+    0%,100%{height:4px;} 50%{height:18px;}
+  }
+
+  /* Letter body */
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-dark);
+    font-size: clamp(1rem, 2.5vw, 1.12rem);
+    line-height: 1.95;
+    font-weight: 400;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .letter-body.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .letter-paragraph {
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s ease;
+  }
+  .letter-paragraph.revealed {
+    opacity: 1; transform: translateY(0);
+  }
+  .letter-paragraph.accent {
+    font-style: italic;
+    border-left: 3px solid var(--pink-deep);
+    padding-left: 1rem;
+    color: var(--maroon);
+  }
+  .letter-paragraph.small-text {
+    font-size: 0.95em;
+    color: #6b3a50;
+  }
+
+  .letter-sign {
+    text-align: center;
+    margin-top: 3rem;
+    font-family: 'Dancing Script', cursive;
+    color: var(--maroon);
+    font-size: clamp(1.3rem, 4vw, 2rem);
+  }
+  .letter-sign .heart {
+    font-size: 2rem;
+    display: block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin-top: 0.5rem;
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1);}
+    14%{transform:scale(1.2);}
+    28%{transform:scale(1);}
+    42%{transform:scale(1.15);}
+    56%{transform:scale(1);}
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--maroon-light);
+    font-style: italic;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    animation: scrollBounce 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+  /* Progress bar */
+  .reading-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--maroon), var(--pink-deep), var(--blue));
+    z-index: 9999;
+    transition: width 0.1s ease;
+    width: 0%;
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    animation: sparklePop 0.8s ease-out forwards;
+    font-size: 1.2rem;
+  }
+  @keyframes sparklePop {
+    0%{transform:scale(0) rotate(0deg); opacity:1;}
+    50%{transform:scale(1.3) rotate(180deg); opacity:1;}
+    100%{transform:scale(0) rotate(360deg); opacity:0;}
+  }
+
+  /* Lily watermark decorations */
+  .lily-deco {
+    position: fixed;
+    font-size: 4rem;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(-15deg);
+  }
+  .lily-deco.tl { top: 5%; left: 3%; }
+  .lily-deco.br { bottom: 5%; right: 3%; transform: rotate(15deg); }
+  .lily-deco.tr { top: 20%; right: 5%; transform: rotate(30deg); font-size: 3rem; }
+  .lily-deco.bl { bottom: 20%; left: 5%; transform: rotate(-30deg); font-size: 3rem; }
+
+  /* ========== BIRTHDAY CAKE SECTION ========== */
+  .cake-stage {
+    margin-top: 3.5rem;
+    padding: 30px 16px 18px;
+    border-radius: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,240,245,0.9) 100%);
+    box-shadow: 0 20px 50px rgba(198, 84, 120, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cake-stage::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 179, 205, 0.35);
+    pointer-events: none;
+  }
+
+  .cake-scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .cake-stage .candle-strip {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: -6px;
+    z-index: 5;
+    position: relative;
+    flex-wrap: wrap;
+    padding: 0 10px;
+  }
+
+  .cake-stage .candle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s ease;
+    user-select: none;
+  }
+
+  .cake-stage .candle-wrap:hover {
+    transform: translateY(-2px);
+  }
+
+  .cake-stage .flame {
+    width: 10px;
+    height: 18px;
+    background: radial-gradient(ellipse at 50% 80%, #fff 0%, #FFD700 30%, #FF8C00 60%, #FF4500 90%, transparent 100%);
+    border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+    position: relative;
+    animation: flicker ease-in-out infinite;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 4px #FFD700) drop-shadow(0 0 8px #FF8C00);
+    transition: all 0.3s;
+    z-index: 2;
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: scaleX(1) scaleY(1) rotate(-1deg); }
+    25% { transform: scaleX(0.85) scaleY(1.08) rotate(1deg); }
+    50% { transform: scaleX(1.1) scaleY(0.95) rotate(-1.5deg); }
+    75% { transform: scaleX(0.9) scaleY(1.05) rotate(0.5deg); }
+  }
+
+  .cake-stage .flame.out {
+    opacity: 0;
+    animation: none;
+    filter: none;
+  }
+
+  .cake-stage .smoke {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .cake-stage .smoke-puff {
+    width: 6px;
+    height: 6px;
+    background: rgba(180, 180, 180, 0.5);
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0;
+    animation: smokeRise 1.5s ease-out forwards;
+  }
+
+  .cake-stage .smoke-puff:nth-child(2) {
+    width: 8px;
+    height: 8px;
+  }
+
+  .cake-stage .smoke-puff:nth-child(3) {
+    width: 10px;
+    height: 10px;
+  }
+
+  @keyframes smokeRise {
+    0% { opacity: 0.7; transform: translateY(0) scale(0.5); }
+    100% { opacity: 0; transform: translateY(-30px) scale(1.5) translateX(calc(var(--drift, 0) * 8px)); }
+  }
+
+  .cake-stage .candle-body {
+    width: 10px;
+    border-radius: 3px 3px 2px 2px;
+    position: relative;
+    transition: filter 0.3s;
+    z-index: 1;
+  }
+
+  .cake-stage .candle-wrap:nth-child(odd) .candle-body {
+    background: linear-gradient(to right, #FF6B9D, #FF8FAB, #FF6B9D);
+    height: 32px;
+  }
+
+  .cake-stage .candle-wrap:nth-child(even) .candle-body {
+    background: linear-gradient(to right, #E8294A, #FF5577, #E8294A);
+    height: 36px;
+  }
+
+  .cake-stage .candle-wrap:nth-child(3n) .candle-body {
+    background: linear-gradient(to right, #C01F38, #E85070, #C01F38);
+    height: 30px;
+  }
+
+  .cake-stage .candle-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,255,255,0.15) 4px, rgba(255,255,255,0.15) 5px);
+    border-radius: inherit;
+  }
+
+  .cake-stage .candle-base {
+    width: 12px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 0 0 3px 3px;
+    margin-top: -1px;
+    z-index: 1;
+  }
+
+  .cake-stage .candle-wick {
+    width: 1.5px;
+    height: 5px;
+    background: #222;
+    border-radius: 1px;
+    margin-bottom: -1px;
+    z-index: 1;
+  }
+
+  .cake-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    filter: drop-shadow(0 18px 35px rgba(180, 0, 50, 0.26));
+    width: 100%;
+  }
+
+  .tier-top, .tier-mid, .tier-bot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tier-top { width: 230px; z-index: 4; }
+  .tier-mid { width: 280px; z-index: 3; margin-top: -3px; }
+  .tier-bot { width: 340px; z-index: 2; margin-top: -4px; }
+
+  .cake-surface {
+    border-radius: 50%;
+    position: relative;
+    z-index: 5;
+  }
+
+  .cake-body-side {
+    position: relative;
+    z-index: 4;
+    overflow: hidden;
+    box-shadow: inset 0 8px 18px rgba(255,255,255,0.08);
+  }
+
+  .cake-name {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.45rem;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(180, 0, 40, 0.4), 0 0 20px rgba(255,150,180,0.6);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .frosting-drips {
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    z-index: 6;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+
+  .drip {
+    background: #FFE8F2;
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 2px 4px rgba(255,107,157,0.18);
+  }
+
+  .frosting-connector-1,
+  .frosting-connector-2 {
+    position: relative;
+    border-radius: 0 0 34px 34px;
+    box-shadow: 0 4px 12px rgba(200,0,60,0.15);
+    overflow: visible;
+  }
+
+  .frosting-connector-1 {
+    width: 250px;
+    height: 16px;
+    z-index: 3;
+    margin-top: -4px;
+    background: linear-gradient(to bottom, #FFD6E8 0%, #FFC0D8 40%, #FFAAC8 100%);
+  }
+
+  .frosting-connector-1::before,
+  .frosting-connector-2::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 5px;
+    right: 5px;
+    height: 14px;
+    background: #FFE0F0;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .frosting-connector-2 {
+    width: 310px;
+    height: 18px;
+    z-index: 2;
+    margin-top: -5px;
+    background: linear-gradient(to bottom, #FFD6E8 0%, #FFC0D8 35%, #FFA0C0 100%);
+  }
+
+  .frosting-connector-1 .bump,
+  .frosting-connector-2 .bump {
+    position: absolute;
+    bottom: -7px;
+    background: #FFC0D8;
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 2px 3px rgba(200,0,60,0.12);
+    z-index: 1;
+  }
+
+  .tier-top .cake-surface {
+    width: 230px;
+    height: 40px;
+    background: radial-gradient(ellipse at 50% 35%, #FFF5F8 0%, #FFE0EC 30%, #FFCDE0 70%, #FFB3CD 100%);
+    box-shadow: 0 -4px 12px rgba(255, 107, 157, 0.3);
+  }
+
+  .tier-top .cake-body-side {
+    width: 230px;
+    height: 50px;
+    background: linear-gradient(to bottom, #FFB3CD 0%, #FF8FAB 30%, #FF6B9D 70%, #FF5088 100%);
+    border-radius: 0 0 14px 14px;
+    margin-top: -10px;
+    box-shadow: inset 0 8px 16px rgba(255,255,255,0.1);
+  }
+
+  .tier-top .cake-body-side::after,
+  .tier-mid .cake-body-side::after,
+  .tier-bot .cake-body-side::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .tier-top .cake-body-side::after {
+    background: repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(255,255,255,0.08) 22px, rgba(255,255,255,0.08) 24px);
+  }
+
+  .tier-mid .cake-surface {
+    width: 280px;
+    height: 44px;
+    background: radial-gradient(ellipse at 50% 35%, #FFF5F8 0%, #FFE0EC 30%, #FFC8DA 70%, #FFAAC8 100%);
+    box-shadow: 0 -4px 14px rgba(220,40,80,0.2);
+  }
+
+  .tier-mid .cake-body-side {
+    width: 280px;
+    height: 60px;
+    background: linear-gradient(to bottom, #FFAAC8 0%, #FF7AAA 25%, #E8294A 65%, #D01F38 100%);
+    border-radius: 0 0 16px 16px;
+    margin-top: -11px;
+    box-shadow: inset 0 8px 18px rgba(255,255,255,0.08);
+  }
+
+  .tier-mid .cake-body-side::after {
+    background: repeating-linear-gradient(90deg, transparent, transparent 26px, rgba(255,255,255,0.07) 26px, rgba(255,255,255,0.07) 28px);
+  }
+
+  .tier-bot .cake-surface {
+    width: 340px;
+    height: 48px;
+    background: radial-gradient(ellipse at 50% 35%, #FFF5F8 0%, #FFE0EC 30%, #FFC8DA 70%, #FFA0C0 100%);
+    box-shadow: 0 -4px 16px rgba(180,20,50,0.2);
+  }
+
+  .tier-bot .cake-body-side {
+    width: 340px;
+    height: 70px;
+    background: linear-gradient(to bottom, #FF80A8 0%, #E8294A 35%, #C01F38 70%, #A01530 100%);
+    border-radius: 0 0 20px 20px;
+    margin-top: -12px;
+    box-shadow: inset 0 10px 20px rgba(255,255,255,0.07);
+  }
+
+  .tier-bot .cake-body-side::after {
+    background: repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(255,255,255,0.06) 30px, rgba(255,255,255,0.06) 32px);
+  }
+
+  .cake-plate {
+    width: 380px;
+    height: 28px;
+    background: radial-gradient(ellipse at 50% 40%, #fff 0%, #F0E0E8 45%, #E0C8D0 100%);
+    border-radius: 50%;
+    margin-top: -8px;
+    box-shadow: 0 8px 20px rgba(180,0,60,0.2), 0 4px 8px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cream-puff-mini {
+    width: 16px;
+    height: 13px;
+    background: radial-gradient(ellipse at 50% 30%, #fff 0%, #FFE8F5 60%, #FFCCE0 100%);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 2px 5px rgba(200,0,60,0.12), inset 0 -2px 3px rgba(255,180,200,0.3);
+    flex-shrink: 0;
+  }
+
+  .strawberry-group-top {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .strawberry {
+    position: relative;
+    cursor: default;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .berry-body {
+    width: 20px;
+    height: 24px;
+    background: radial-gradient(ellipse at 40% 30%, #FF6B6B 0%, #E8294A 50%, #C01F38 100%);
+    border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+    position: relative;
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.2), inset 2px 2px 4px rgba(255,150,150,0.4);
+    flex-shrink: 0;
+  }
+
+  .berry-body .seed {
+    position: absolute;
+    width: 2.2px;
+    height: 3px;
+    background: #FFE0A0;
+    border-radius: 50%;
+    transform: rotate(-15deg);
+  }
+
+  .berry-leaves {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1px;
+    z-index: 3;
+  }
+
+  .leaf {
+    width: 6px;
+    height: 10px;
+    background: linear-gradient(to bottom, #5DBB63, #3A9940);
+    border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    flex-shrink: 0;
+  }
+
+  .leaf:nth-child(1) { transform: rotate(-35deg); }
+  .leaf:nth-child(2) { transform: rotate(-10deg); }
+  .leaf:nth-child(3) { transform: rotate(10deg); }
+  .leaf:nth-child(4) { transform: rotate(35deg); }
+
+  .berry-highlight {
+    position: absolute;
+    top: 4px;
+    left: 3px;
+    width: 6px;
+    height: 8px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 50% 50% 40% 60%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .strawberry.small { transform: scale(0.7); }
+
+  .counter-wrap {
+    margin-top: 22px;
+    text-align: center;
+    z-index: 4;
+    position: relative;
+  }
+
+  .counter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--maroon);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .counter-num {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--pink-deep);
+    text-shadow: 2px 2px 0 rgba(200,0,60,0.12);
+    line-height: 1;
+  }
+
+  .counter-sub {
+    font-size: 0.8rem;
+    color: var(--maroon-light);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .click-hint {
+    margin-top: 8px;
+    font-family: 'Dancing Script', cursive;
+    color: var(--maroon-mid);
+    font-size: 1rem;
+    opacity: 0.75;
+    animation: hintPulse 2s ease-in-out infinite;
+    text-align: center;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(180, 0, 40, 0.35);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .popup-overlay.show {
+    display: flex;
+    animation: overlayIn 0.5s ease;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .popup-box {
+    background: linear-gradient(145deg, #FFF0F5 0%, #FFE0EC 50%, #FFD0E8 100%);
+    border-radius: 30px;
+    padding: 50px 40px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(200,0,60,0.3), 0 0 0 1px rgba(255,107,157,0.3);
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.3) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .popup-box::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,107,157,0.2), transparent);
+    border-radius: 50%;
+  }
+
+  .popup-box::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(232,41,74,0.15), transparent);
+    border-radius: 50%;
+  }
+
+  .popup-emojis {
+    font-size: 3rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+    display: block;
+    animation: emojiWiggle 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes emojiWiggle {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+  }
+
+  .popup-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    color: var(--pink-deep);
+    text-shadow: 3px 3px 0 rgba(200,0,60,0.12);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .popup-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .popup-msg {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: #8B1A35;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .popup-close {
+    background: linear-gradient(135deg, var(--pink-deep), var(--maroon));
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(200,0,60,0.4);
+    transition: all 0.2s ease;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .popup-close:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(200,0,60,0.5);
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(420px) rotate(720deg); opacity: 0.3; }
+  }
+
+  .heart-float {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1500;
+    font-size: 1.2rem;
+    animation: heartUp 2s ease-out forwards;
+  }
+
+  @keyframes heartUp {
+    0% { opacity: 1; transform: translateY(0) scale(0.5) rotate(var(--r)); }
+    80% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-180px) scale(1) rotate(var(--r)); }
+  }
+
+  .strawberry-group-top .strawberry + .strawberry {
+    margin-left: 1px;
+  }
+
+  @media (max-width: 500px) {
+    .keypad { grid-template-columns: repeat(3, 58px); gap: 10px; }
+    .key { width: 58px; height: 58px; font-size: 1.2rem; }
+    .letter-wrap { padding: 40px 16px 60px; }
+    .music-player { flex-wrap: wrap; }
+    .cake-stage { padding: 22px 10px 14px; border-radius: 26px; }
+    .tier-top { width: 180px; }
+    .tier-top .cake-surface { width: 180px; height: 32px; }
+    .tier-top .cake-body-side { width: 180px; height: 38px; }
+    .frosting-connector-1 { width: 200px; height: 12px; }
+    .tier-mid { width: 220px; }
+    .tier-mid .cake-surface { width: 220px; height: 36px; }
+    .tier-mid .cake-body-side { width: 220px; height: 48px; }
+    .cake-name { font-size: 1.1rem; }
+    .frosting-connector-2 { width: 245px; height: 14px; }
+    .tier-bot { width: 270px; }
+    .tier-bot .cake-surface { width: 270px; height: 40px; }
+    .tier-bot .cake-body-side { width: 270px; height: 55px; }
+    .cake-plate { width: 300px; height: 22px; }
+    .counter-num { font-size: 2.4rem; }
+    .popup-box { padding: 42px 24px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lock-petals" id="lockPetals"></div>
+  <div class="lock-icon">🌸</div>
+  <div class="lock-title">For You, Babeeyy 🌹</div>
+  <div class="lock-subtitle">Enter your special PIN</div>
+  <div class="pin-display" id="pinDisplay">
+    <div class="pin-dot" id="dot0"></div>
+    <div class="pin-dot" id="dot1"></div>
+    <div class="pin-dot" id="dot2"></div>
+    <div class="pin-dot" id="dot3"></div>
+  </div>
+  <div class="keypad" id="keypad">
+    <button class="key" onclick="pressKey('1')">1</button>
+    <button class="key" onclick="pressKey('2')">2</button>
+    <button class="key" onclick="pressKey('3')">3</button>
+    <button class="key" onclick="pressKey('4')">4</button>
+    <button class="key" onclick="pressKey('5')">5</button>
+    <button class="key" onclick="pressKey('6')">6</button>
+    <button class="key" onclick="pressKey('7')">7</button>
+    <button class="key" onclick="pressKey('8')">8</button>
+    <button class="key" onclick="pressKey('9')">9</button>
+    <button class="key empty"></button>
+    <button class="key" onclick="pressKey('0')">0</button>
+    <button class="key del" onclick="deleteKey()">⌫</button>
+  </div>
+  <div class="pin-hint">∗ hint: a special date for us ∗</div>
+</div>
+
+<!-- BOUQUET SCREEN -->
+<div id="bouquetScreen">
+  <div class="bouquet-label">Happy 20th Birthday 🎂</div>
+  <div class="bouquet-hint">✨ Tap the bouquet to reveal your surprise ✨</div>
+  <svg id="bouquetSVG" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" onclick="triggerBloom()">
+    <!-- Wrapping paper -->
+    <ellipse cx="190" cy="390" rx="90" ry="30" fill="rgba(168,200,232,0.3)"/>
+    <polygon points="100,320 280,320 260,410 120,410" fill="#b8d4ee" opacity="0.7"/>
+    <polygon points="100,320 280,320 260,410 120,410" fill="none" stroke="#5B9BD5" stroke-width="1" opacity="0.5"/>
+    <!-- ribbon -->
+    <line x1="190" y1="320" x2="190" y2="410" stroke="#7B1D3A" stroke-width="2" opacity="0.6"/>
+    <line x1="100" y1="360" x2="280" y2="360" stroke="#7B1D3A" stroke-width="2" opacity="0.6"/>
+    <ellipse cx="190" cy="320" rx="18" ry="10" fill="none" stroke="#7B1D3A" stroke-width="2" opacity="0.7"/>
+    <!-- wrap pattern lines -->
+    <line x1="130" y1="320" x2="120" y2="410" stroke="#5B9BD5" stroke-width="0.7" opacity="0.4"/>
+    <line x1="160" y1="320" x2="148" y2="410" stroke="#5B9BD5" stroke-width="0.7" opacity="0.4"/>
+    <line x1="220" y1="320" x2="232" y2="410" stroke="#5B9BD5" stroke-width="0.7" opacity="0.4"/>
+    <line x1="250" y1="320" x2="262" y2="410" stroke="#5B9BD5" stroke-width="0.7" opacity="0.4"/>
+
+    <!-- STEMS & LEAVES -->
+    <g stroke="#5a8a4a" stroke-width="2" fill="none">
+      <path d="M190 320 Q185 260 182 200"/>
+      <path d="M178 320 Q170 255 165 190"/>
+      <path d="M202 320 Q210 255 215 195"/>
+      <path d="M170 320 Q158 250 152 180"/>
+      <path d="M210 320 Q222 250 228 185"/>
+      <path d="M160 320 Q145 245 138 170"/>
+      <path d="M220 320 Q237 248 244 172"/>
+      <path d="M155 320 Q136 240 128 158"/>
+      <path d="M225 320 Q244 242 252 158"/>
+    </g>
+    <!-- Leaves -->
+    <g fill="#6aaa5a" opacity="0.8">
+      <ellipse cx="174" cy="260" rx="14" ry="6" transform="rotate(-30 174 260)"/>
+      <ellipse cx="207" cy="265" rx="14" ry="6" transform="rotate(30 207 265)"/>
+      <ellipse cx="158" cy="240" rx="12" ry="5" transform="rotate(-40 158 240)"/>
+      <ellipse cx="222" cy="245" rx="12" ry="5" transform="rotate(40 222 245)"/>
+    </g>
+
+    <!-- ===== LILY FLOWERS (main, largest) ===== -->
+    <!-- Center large lily - pink -->
+    <g transform="translate(190,160)">
+      <g class="lily">
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-28" rx="10" ry="26" fill="#F2A7C3" transform="rotate(300)"/>
+        <!-- spots -->
+        <circle cx="0" cy="-20" r="1.5" fill="#A63255" opacity="0.5"/>
+        <circle cx="3" cy="-32" r="1.2" fill="#A63255" opacity="0.4"/>
+        <!-- stamens -->
+        <line x1="0" y1="0" x2="10" y2="-14" stroke="#c8843a" stroke-width="1.2"/>
+        <line x1="0" y1="0" x2="-10" y2="-14" stroke="#c8843a" stroke-width="1.2"/>
+        <line x1="0" y1="0" x2="0" y2="-18" stroke="#c8843a" stroke-width="1.2"/>
+        <line x1="0" y1="0" x2="7" y2="-16" stroke="#c8843a" stroke-width="1.2"/>
+        <line x1="0" y1="0" x2="-7" y2="-16" stroke="#c8843a" stroke-width="1.2"/>
+        <circle cx="10" cy="-14" r="2.2" fill="#e09030"/>
+        <circle cx="-10" cy="-14" r="2.2" fill="#e09030"/>
+        <circle cx="0" cy="-18" r="2.2" fill="#e09030"/>
+        <circle cx="7" cy="-16" r="2.2" fill="#e09030"/>
+        <circle cx="-7" cy="-16" r="2.2" fill="#e09030"/>
+        <circle cx="0" cy="0" r="5" fill="#fff0c0"/>
+      </g>
+    </g>
+
+    <!-- Left lily - white/pale pink -->
+    <g transform="translate(155,185)">
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#FDE8F0" transform="rotate(300)"/>
+      <circle cx="2" cy="-18" r="1.2" fill="#C45478" opacity="0.4"/>
+      <line x1="0" y1="0" x2="8" y2="-11" stroke="#c8843a" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-8" y2="-11" stroke="#c8843a" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="-14" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="8" cy="-11" r="1.8" fill="#e09030"/>
+      <circle cx="-8" cy="-11" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="-14" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="0" r="4" fill="#fff8e0"/>
+    </g>
+
+    <!-- Right lily - pink deeper -->
+    <g transform="translate(225,182)">
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="21" fill="#E07FA0" transform="rotate(300)"/>
+      <circle cx="-2" cy="-16" r="1.2" fill="#7B1D3A" opacity="0.4"/>
+      <line x1="0" y1="0" x2="8" y2="-11" stroke="#c8843a" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-8" y2="-11" stroke="#c8843a" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="-14" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="8" cy="-11" r="1.8" fill="#e09030"/>
+      <circle cx="-8" cy="-11" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="-14" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="0" r="4" fill="#fff8e0"/>
+    </g>
+
+    <!-- Far left lily -->
+    <g transform="translate(128,195) scale(0.85)">
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(15)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(75)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(195)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(255)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#FDE8F0" transform="rotate(315)"/>
+      <line x1="0" y1="0" x2="0" y2="-13" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="0" cy="-13" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="0" r="4" fill="#fff8e0"/>
+    </g>
+
+    <!-- Far right lily -->
+    <g transform="translate(252,192) scale(0.85)">
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(-15)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(105)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(165)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-22" rx="8" ry="20" fill="#F2A7C3" transform="rotate(285)"/>
+      <line x1="0" y1="0" x2="0" y2="-13" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="0" cy="-13" r="1.8" fill="#e09030"/>
+      <circle cx="0" cy="0" r="4" fill="#fff8e0"/>
+    </g>
+
+    <!-- ===== SMALL ACCENT FLOWERS (roses/daisies) ===== -->
+    <!-- small pink daisy 1 -->
+    <g transform="translate(170,145)">
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-12" rx="5" ry="11" fill="#F2A7C3" transform="rotate(315)"/>
+      <circle cx="0" cy="0" r="6" fill="#fff0a0"/>
+    </g>
+
+    <!-- small white daisy 2 -->
+    <g transform="translate(210,148)">
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-11" rx="4.5" ry="10" fill="#ffffff" transform="rotate(315)"/>
+      <circle cx="0" cy="0" r="5.5" fill="#ffe060"/>
+    </g>
+
+    <!-- tiny pink rosebuds -->
+    <g transform="translate(138,165)">
+      <ellipse cx="0" cy="-8" rx="5" ry="9" fill="#E07FA0"/>
+      <ellipse cx="0" cy="-6" rx="3" ry="7" fill="#F2A7C3"/>
+      <ellipse cx="0" cy="-4" rx="2" ry="5" fill="#FDE8F0"/>
+    </g>
+    <g transform="translate(242,165)">
+      <ellipse cx="0" cy="-8" rx="5" ry="9" fill="#E07FA0"/>
+      <ellipse cx="0" cy="-6" rx="3" ry="7" fill="#F2A7C3"/>
+      <ellipse cx="0" cy="-4" rx="2" ry="5" fill="#FDE8F0"/>
+    </g>
+    <g transform="translate(148,135)">
+      <ellipse cx="0" cy="-7" rx="4.5" ry="8" fill="#C45478"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="6" fill="#E07FA0"/>
+    </g>
+    <g transform="translate(232,138)">
+      <ellipse cx="0" cy="-7" rx="4.5" ry="8" fill="#A63255"/>
+      <ellipse cx="0" cy="-5" rx="3" ry="6" fill="#C45478"/>
+    </g>
+
+    <!-- baby's breath / small whites -->
+    <circle cx="162" cy="130" r="4" fill="white" opacity="0.9"/>
+    <circle cx="218" cy="132" r="4" fill="white" opacity="0.9"/>
+    <circle cx="178" cy="118" r="3.5" fill="white" opacity="0.9"/>
+    <circle cx="202" cy="120" r="3.5" fill="white" opacity="0.9"/>
+    <circle cx="145" cy="148" r="3" fill="white" opacity="0.8"/>
+    <circle cx="235" cy="150" r="3" fill="white" opacity="0.8"/>
+    <circle cx="190" cy="112" r="3" fill="white" opacity="0.9"/>
+    <circle cx="172" cy="108" r="2.5" fill="white" opacity="0.8"/>
+    <circle cx="208" cy="110" r="2.5" fill="white" opacity="0.8"/>
+
+    <!-- blue accent flowers -->
+    <g transform="translate(160,170)">
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#5B9BD5"/>
+    </g>
+    <g transform="translate(220,172)">
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(36)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(108)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(252)"/>
+      <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#A8C8E8" transform="rotate(324)"/>
+      <circle cx="0" cy="0" r="3.5" fill="#5B9BD5"/>
+    </g>
+  </svg>
+</div>
+
+<!-- BLOOM OVERLAY -->
+<div id="bloomOverlay"></div>
+
+<!-- LETTER SCREEN -->
+<div id="letterScreen">
+  <div class="reading-progress" id="readingProgress"></div>
+  <div class="bg-petals" id="bgPetals"></div>
+  <div class="lily-deco tl">🌸</div>
+  <div class="lily-deco br">🌷</div>
+  <div class="lily-deco tr">💐</div>
+  <div class="lily-deco bl">🌺</div>
+
+  <div class="letter-wrap">
+    <div class="letter-header">
+      <h1>Happy 20th Birthday,<br>Cewe Menarik 🎂</h1>
+      <p>a letter from the one who loves you most</p>
+    </div>
+
+    <!-- MUSIC PLAYER -->
+    <audio id="audioPlayer" style="display:none;" crossorigin="anonymous">
+      <source src="music/YTDown_YouTube_Ed-Sheeran-Perfect_Media_cNGjD0VG4R8_009_128k.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <div class="music-player" id="musicPlayer">
+      <div class="music-vinyl" id="musicVinyl">
+        <div class="vinyl-center"></div>
+      </div>
+      <div class="music-info">
+        <div class="music-title">Perfect</div>
+        <div class="music-artist">Ed Sheeran</div>
+        <div class="music-lyric" id="musicLyric">"I have faith in what I see..."</div>
+        <div class="music-time" id="musicTime">3:44</div>
+      </div>
+      <div class="music-bars">
+        <div class="music-bar" id="bar1" style="height:4px"></div>
+        <div class="music-bar" id="bar2" style="height:4px"></div>
+        <div class="music-bar" id="bar3" style="height:4px"></div>
+      </div>
+      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+    </div>
+
+    <div class="divider"><span>🌸</span></div>
+
+    <!-- PHOTO SECTION -->
+    <div class="photo-section">
+      <h2>To me, you are a quiet sanctuary in human form.</h2>
+      <h2>Whenever the world gets too loud, I find my peace in you.</h2>
+      <div class="photo-grid">
+        <div class="photo-slot" id="slot0">
+          <img src="photo/IMG-20260429-WA0019.jpg" alt="Zalfa Paling Cantik">
+        </div>
+        <div class="photo-slot" id="slot1">
+          <img src="photo/IMG-20260429-WA0024.jpg" alt="Zalfa Paling Cantik">
+        </div>
+        <div class="photo-slot" id="slot2">
+          <img src="photo/IMG-20260508-WA0011.jpg" alt="Zalfa Paling Cantik">
+        </div>
+        <div class="photo-slot" id="slot3">
+          <img src="photo/IMG_20260507_073933_862.jpg" alt="Zalfa Paling Cantik">
+        </div>
+      </div>
+      <div class="photo-note">
+        <div class="photo-note-image">
+          <img src="photo/IMG_20260511_204941_678.jpg" alt="Zalfa Paling Cantik">
+        </div>
+        <div class="photo-note-text">
+          She always cover her face cause she think she's ugly, meanwhile it's like seeing a face mirrored in the stillness of heaven.
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"><span>🌷</span></div>
+
+    <!-- LOVE LETTER -->
+    <div class="letter-body" id="letterBody">
+
+      <div class="letter-paragraph" data-delay="0">
+        Happy 20th Birthday, Babeeyy.<br>
+        You've officially stepped into your twenties. Welcome to the "head two" era. No more teenage years. This is where life starts getting a little more serious, a little more real, but also a whole lot more beautiful. I'm so proud to watch you grow into the woman you're becoming, and I feel incredibly lucky that I get to be by your side as you begin this new chapter. This day is all about you, and I hope you feel just how deeply you are loved, celebrated, and cherished. Not just today, but every single day.
+      </div>
+
+      <div class="letter-paragraph accent" data-delay="1">
+        You're my daylight, the reason every dark thought fades and every morning feel like a fresh start. Loving you is like the sun rising inside my chest, warm, and impossible to ignore. i catch myself smiling at nothing because I'm thinking of you, and even when the world feels heavy, just the thought of you makes it all feel lighter. i wanna be the one who sees you at your worst and still thinks you're perfect, the one who chooses you over and over, even when it is messy, hard, or too much. And honestly, i can't help but love you like this forever.
+      </div>
+
+      <div class="letter-paragraph" data-delay="2">
+        You're the sun in my life, the kind of light that makes everything brighter without even trying, because before you my days felt normal and a little gray, but now even the smallest moments feel warm just because you're in them, and I don't think you realize how much you change my mood with one smile or how your presence alone can calm every storm inside me, and if I'm the moon then it's only because I reflect the way you shine, because honestly without you I would feel incomplete, like a sky missing its light, and loving you feels like finally finding the reason my world glows the way it does. Sometimes I look at you while you're talking, laughing, or just being you and I have this quiet thought that I really hope life is kind enough to let me keep you. My heart will never get tired of loving you my baby.
+      </div>
+
+      <div class="letter-paragraph accent" data-delay="3">
+        Out of everyone in this world, meeting you became my favorite part of my life. I pray that we both continue to grow together in our relationship, always supporting each other. May we always have each other's backs, no matter what life brings our way. I pray for our success in life, that we achieve our dreams and build a future together. May we blessed with strength, understanding, and a love that endures forever. Let's be better for each other, I want you to be my last. Can we promise to never stop trying, even on the tough days, let's choose to work through it together, let's promise to never take each other for granted, to appreciate the little things, and to say "I love you" every chance we get, let's promise to grow together, to dream together, and to always find our way back to each other no matter what, because what we have is everything. i don't care how long it takes, i don't care how many ups and downs we go through, i just want it to be you. i want it to be us in the end. my only wish is to be loved by you forever, I hope you never stop loving me. as long as I'm alive, you'll always have someone who's proud of you in everything.
+      </div>
+
+      <div class="letter-paragraph" data-delay="4">
+        I choose to understand you, not just love you. I want to learn your fears and your dreams. I wanna know what hurts you and what heals you. I will stay gentle with your heart. I will not take your love lightly. You're important to me in every way. if i choose you, i'm choosing your good days, your bad days, your angry days, your insecure days, your quiet days, and every day in between. because love was never meant to only exist when everything feels perfect. i need you to understand something about how i love you. even on your hardest days, when you're distant, when you're not your best self, when loving you isn't easy, i still choose you. not because it's convenient, not because it's perfect, but because my love for you doesn't disappear the moment things get difficult. there are days when you're not even choice-worthy, when anyone else would probably walk away but i don't. I stay. because loving you was never about picking you only when it's easy, it's about choosing you even when it's hard, even when it tests me. that no matter how heavy it gets, a part of me will still find a way to stay with you. You're always gonna be loved by me, even on the days you feel hard to love. Because for me, you've always been worth it, in every version of who you are. I'm going to love you forever. I'm going to love you in your weakest and toughest moments. I'll always be there for you. I'm going to love you when you're either happy or sad. I'm not going anywhere, you mean the world to me. I just want you and only you so never forget that. I love you with everything that I have. I will love you each and everyday like the first day I fell in love with you.
+      </div>
+
+      <div class="letter-paragraph accent" data-delay="5">
+        Maybe I'm not the best person in your life, but I'll always love you with all my heart. I know I'm not the most perfect person for you, and sometimes I feel like I could be easily replaced by someone who can give you more than I can. Honestly, that thought scares me. But as long as I still have time with you, I will always do my best to love you the way you truly deserve with sincerity, warmth, patience and all the little things that show how much you mean to me. I love you for who you actually are, not the version you think you have to be for everyone else. Just you, exactly as who you are right now is more than enough. You always have been, and you always will be. Because I like everything about you anything and everything you have and are will forever be perfect in my eyes. I dont care if i see you while your crying, hair messy, without makeup, sweaty, tired, with dark circles, sick, idc. You'll always be the prettiest girl in my eyes.
+      </div>
+
+      <div class="letter-paragraph" data-delay="6">
+        I know you're tired, I know life hasn't been easy lately but I also know how strong you are. You carry so much more than anyone realizes, and even on the days you feel like breaking, you still choose to show up. Just know this I see you, I believe in you, and I'm always here for you no matter what. You're never alone, not while I'm still breathing. I'm so proud of you. I wanted you to know how much you mean to me. You're more than just someone I care about -you're with me in every thought, quiet moment, and future hope. You bring warmth, comfort, and calm to my life. Even on tough days, you're not alone. I see your heart, believe in you, and I'm here cheering you on, supporting you, and loving you fully. You matter. I hope you know that you're loved. You're appreciated. You're worth it. if you think no one is proud of you, always remember that I always here. I hope you never forget about yourself to take care and love yourself like how you do it to others. Your efforts are seen and appreciated by me, always.
+      </div>
+
+      <div class="letter-paragraph accent" data-delay="7">
+        I wanna make you so happy to the point where you can't stop smiling. I wanna make you feel really loved so you don't have to doubt anything for a second. And as I keep learning new things about you I wanna prove how incredible I think you are. I just wanna treat you the you've always deserved. to make you feel truly seen, heard, and valued every single day. and to bring you real happiness and honesty, and to be the person who reminds you how much you matter, even when things get tough. I'm not perfect, but I promise to always give my best, to be honest and open with you, and to never give up on us or make you question how deeply you're loved. I can't promise to solve all your problems but I can promise that you won't have to face them alone. Run to me when the world gets mean to you, okay? Talk to me when everything is overwhelming, okay? Hold my hand when you feel like you have no one, okay? You'll always have me right by your side, okay?
+      </div>
+
+      <div class="letter-paragraph small-text" data-delay="8">
+        so next time when u're tired, when something is bothering ur mind, or when ur heart feels heavy please tell me okay? dont always want to look strong in front of me just bcs u're afraid of burdening me. bcs honestly, the thing that worries me the most is ur silence.<br><br>
+        and maybe thats why i keep asking u over and over if u're really okay, because deep down i know when ur replies get shorter, when ur energy changes, when ur smile feels forced, or when u try too hard to act normal, u may think u're hiding it well, but i can still feel when something is wrong with u.<br><br>
+        sometimes i wish u could see urself the way I see u, u're not a burden to me. ur feelings, ur stress, ur tears, ur overthinking, none of those things will ever make me love u less. if anything, it makes me want to hold u closer and protect u even more, bcs when i love someone, i don't only love the easy parts of them, i love every part, including the broken and exhausted ones too, so please sayangg, tell me anything bother u.<br><br>
+        maybe I can't fix it, but atleast u can share anything to me and I promise u won't have to be alone to face it. I wanna be there for you in every moment when things fall apart, when you feel weak, or when the silence gets too loud. Even on the days you pull away, I'll stay, holding on gently. I just want you to feel that you're never alone, because I'll always be here for you.
+      </div>
+
+      <div class="letter-paragraph" data-delay="9">
+        if I would give you one thing, I'd give you the ability to see yourself through my eyes, so you know how special you are. From the bottom of my heart, I want you to know that I could never love another soul the way that I love yours. You don't even need to worry. My heart is all yours. I could never look at anyone the way I look at you. I could never love someone if it's not you. I could never plan a future with someone if it's not with you. it's you above anyone else. Fortunately you're the only woman I have soft spot for, so yes it's you over anyone. You're the only fish in my sea, the only bird in my sky, the only planet in my solar-system, the only star in my cosmos. btw, I love you more than my words can say. You're my joy, and my greatest gift. No matter what, I'll always cherish and stand by you. You're my everything. I want you to always fall asleep knowing that you are the most loved, the most desired, and the most precious to me.
+      </div>
+
+      <div class="letter-paragraph accent" data-delay="10">
+        no matter what happens just remember you're my sweet girl and i always love you through anything and everything, you're my soulmate, my other half, my best friend and my girlfriend all in one. words cannot explain how much i appreciate you and care for you.
+      </div>
+
+      <div class="letter-paragraph" data-delay="11" style="text-align:center; font-style:italic; color:var(--maroon); font-size:1.05em;">
+        and forever, you're the sky that I love, the clouds, the rain, the storms, the lightning, the rainbows, and everything you're.
+      </div>
+
+    </div>
+
+    <div class="letter-sign">
+      I love you so much more for infinity forever always babeeyyyy
+      <span class="heart">🤍</span>
+    </div>
+
+    <div style="height: 60px;"></div>
+  </div>
+
+  <div class="scroll-indicator" id="scrollIndicator">scroll to read ↓</div>
+</div>
+
+<script>
+// ========== MUSIC ==========
+const LOOP_START = 224; // 3:44
+const LOOP_END = 259;   // 4:19
+const LYRIC_STEPS = [
+  { offset: 0, text: '"I have faith in what I see..."' },
+  { offset: 4.3, text: '"Now i know i have met an angel in person..."' },
+  { offset: 11.0, text: '"And she looks perfect..."' },
+  { offset: 15.1, text: '"I dont deserve this..."' },
+  { offset: 19.0, text: '"You look perfect tonight..."' },
+];
+let isPlaying = false;
+let audioElement = null;
+let loopCheckInterval = null;
+let currentLyricIndex = -1;
+let lyricFadeTimer = null;
+
+function formatTime(seconds) {
+  const totalSeconds = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(totalSeconds / 60);
+  const remainingSeconds = totalSeconds % 60;
+  return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+}
+
+function updateLyricForTime(currentTime) {
+  const lyric = document.getElementById('musicLyric');
+  const timeLabel = document.getElementById('musicTime');
+  const elapsed = Math.max(0, currentTime - LOOP_START);
+  let stepIndex = 0;
+
+  for (let i = 0; i < LYRIC_STEPS.length; i++) {
+    if (elapsed >= LYRIC_STEPS[i].offset) {
+      stepIndex = i;
+    } else {
+      break;
+    }
+  }
+
+  timeLabel.textContent = formatTime(currentTime);
+
+  if (stepIndex === currentLyricIndex) return;
+
+  currentLyricIndex = stepIndex;
+  lyric.classList.add('fading');
+
+  if (lyricFadeTimer) {
+    clearTimeout(lyricFadeTimer);
+  }
+
+  lyricFadeTimer = setTimeout(() => {
+    lyric.textContent = LYRIC_STEPS[stepIndex].text;
+    lyric.classList.remove('fading');
+  }, 180);
+}
+
+function toggleMusic() {
+  if (!audioElement) {
+    audioElement = document.getElementById('audioPlayer');
+  }
+  
+  isPlaying = !isPlaying;
+  
+  if (isPlaying) {
+    audioElement.currentTime = LOOP_START;
+    currentLyricIndex = -1;
+    audioElement.play().catch(err => {
+      console.log('Audio playback error:', err);
+      alert('Klik di area halaman terlebih dahulu untuk memungkinkan pemutaran audio');
+      isPlaying = false;
+      updateMusicUI();
+    });
+    startLoopCheck();
+  } else {
+    audioElement.pause();
+    stopLoopCheck();
+  }
+  
+  updateMusicUI();
+  updateLyricForTime(isPlaying ? LOOP_START : audioElement.currentTime);
+}
+
+function startLoopCheck() {
+  if (loopCheckInterval) return;
+  loopCheckInterval = setInterval(() => {
+    if (!audioElement) audioElement = document.getElementById('audioPlayer');
+    const currentTime = audioElement.currentTime;
+    updateLyricForTime(currentTime);
+    
+    // Loop back when reaching the end of loop range
+    if (currentTime >= LOOP_END) {
+      audioElement.currentTime = LOOP_START;
+    }
+  }, 50);
+}
+
+function stopLoopCheck() {
+  if (loopCheckInterval) {
+    clearInterval(loopCheckInterval);
+    loopCheckInterval = null;
+  }
+}
+
+function updateMusicUI() {
+  const btn = document.getElementById('musicBtn');
+  const vinyl = document.getElementById('musicVinyl');
+  const bars = document.querySelectorAll('.music-bar');
+  
+  btn.textContent = isPlaying ? '⏸' : '▶';
+  vinyl.classList.toggle('playing', isPlaying);
+  bars.forEach(b => b.classList.toggle('active', isPlaying));
+  
+  if (isPlaying) {
+    bars.forEach((b, i) => {
+      b.style.animationDelay = `${i * 0.15}s`;
+    });
+  }
+}
+
+
+// ========== LOCK SCREEN ==========
+const CORRECT_PIN = '0505';
+let currentPin = '';
+
+function generateLockPetals() {
+  const container = document.getElementById('lockPetals');
+  const colors = ['#F2A7C3','#E07FA0','#FDE8F0','#C45478','#fff'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'lock-petal';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${6+Math.random()*10}px;
+      height:${14+Math.random()*16}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${6+Math.random()*10}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    container.appendChild(p);
+  }
+}
+generateLockPetals();
+
+function pressKey(digit) {
+  if (currentPin.length >= 4) return;
+  currentPin += digit;
+  updateDots();
+  if (currentPin.length === 4) {
+    setTimeout(checkPin, 200);
+  }
+}
+
+function deleteKey() {
+  if (currentPin.length > 0) {
+    currentPin = currentPin.slice(0, -1);
+    updateDots();
+  }
+}
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById('dot' + i);
+    dot.className = 'pin-dot' + (i < currentPin.length ? ' filled' : '');
+  }
+}
+
+function checkPin() {
+  if (currentPin === CORRECT_PIN) {
+    // Unlock!
+    document.getElementById('lockScreen').classList.add('unlocking');
+    setTimeout(() => {
+      document.getElementById('lockScreen').style.display = 'none';
+      showBouquet();
+    }, 900);
+  } else {
+    // Error
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('dot' + i).className = 'pin-dot error';
+    }
+    setTimeout(() => {
+      currentPin = '';
+      updateDots();
+    }, 700);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lockScreen').style.display === 'none') return;
+  if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+  else if (e.key === 'Backspace') deleteKey();
+});
+
+// ========== BOUQUET SCREEN ==========
+function showBouquet() {
+  const bs = document.getElementById('bouquetScreen');
+  bs.classList.add('visible');
+}
+
+// ========== BLOOM ANIMATION ==========
+function triggerBloom() {
+  const overlay = document.getElementById('bloomOverlay');
+  overlay.classList.add('active');
+
+  const bouquetRect = document.getElementById('bouquetSVG').getBoundingClientRect();
+  const cx = bouquetRect.left + bouquetRect.width / 2;
+  const cy = bouquetRect.top + bouquetRect.height / 3;
+
+  // Burst rings
+  for (let r = 0; r < 3; r++) {
+    const ring = document.createElement('div');
+    ring.className = 'burst-ring';
+    ring.style.cssText = `
+      left:${cx - 20}px; top:${cy - 20}px;
+      width:40px; height:40px;
+      animation-delay:${r * 0.2}s;
+      border-color:${['#F2A7C3','#E07FA0','#A8C8E8'][r]};
+    `;
+    overlay.appendChild(ring);
+  }
+
+  // Petal explosion
+  const petalColors = ['#F2A7C3','#E07FA0','#FDE8F0','#C45478','#A8C8E8','#5B9BD5','#ffffff','#7B1D3A'];
+  for (let i = 0; i < 80; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'bloom-petal-fly';
+    const angle = (Math.PI * 2 / 80) * i + Math.random() * 0.3;
+    const dist = 150 + Math.random() * 300;
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist - 100;
+    const size = 8 + Math.random() * 18;
+    petal.style.cssText = `
+      left:${cx}px; top:${cy}px;
+      width:${size}px; height:${size * 2.2}px;
+      background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+      --tx:${tx}px; --ty:${ty}px;
+      --tr:${Math.random()*720 - 360}deg;
+      --ts:${0.5 + Math.random() * 1.5};
+      animation-duration:${0.8 + Math.random() * 1}s;
+      animation-delay:${Math.random() * 0.3}s;
+      opacity: 0.9;
+    `;
+    overlay.appendChild(petal);
+  }
+
+  // Sparkle emojis
+  const sparkles = ['✨','🌸','🌷','💖','🌺','🌼','💐'];
+  for (let s = 0; s < 15; s++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    const spx = cx + (Math.random() - 0.5) * 400;
+    const spy = cy + (Math.random() - 0.5) * 400;
+    sp.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    sp.style.cssText = `left:${spx}px; top:${spy}px; animation-delay:${Math.random()*0.5}s;`;
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 1500);
+  }
+
+  // Transition to letter
+  setTimeout(() => {
+    document.getElementById('bouquetScreen').classList.add('blooming');
+    setTimeout(() => {
+      document.getElementById('bouquetScreen').style.display = 'none';
+      overlay.style.display = 'none';
+      showLetterScreen();
+    }, 1300);
+  }, 1400);
+}
+
+// ========== LETTER SCREEN ==========
+let letterBodyRevealed = false;
+let letterParagraphObserver = null;
+
+function showLetterScreen() {
+  const ls = document.getElementById('letterScreen');
+  ls.classList.add('visible');
+  generateBgPetals();
+  ls.addEventListener('scroll', onLetterScroll);
+  setupLetterParagraphReveal();
+  onLetterScroll();
+}
+
+function generateBgPetals() {
+  const container = document.getElementById('bgPetals');
+  const colors = ['#E9588D','#E958AF','#E9587A','#800000'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'bg-petal';
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${7+Math.random()*12}px;
+      height:${15+Math.random()*20}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${8+Math.random()*14}s;
+      animation-delay:${Math.random()*12}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+function setupLetterParagraphReveal() {
+  if (letterParagraphObserver) {
+    letterParagraphObserver.disconnect();
+  }
+
+  const letterScreen = document.getElementById('letterScreen');
+  const paras = document.querySelectorAll('.letter-paragraph');
+
+  letterParagraphObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    root: letterScreen,
+    threshold: 0.35,
+    rootMargin: '0px 0px -12% 0px'
+  });
+
+  paras.forEach((p) => {
+    letterParagraphObserver.observe(p);
+  });
+}
+
+function onLetterScroll() {
+  const ls = document.getElementById('letterScreen');
+  const letterBody = document.getElementById('letterBody');
+  const scrollTop = ls.scrollTop;
+  const scrollHeight = ls.scrollHeight - ls.clientHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('readingProgress').style.width = progress + '%';
+
+  if (!letterBodyRevealed && letterBody) {
+    const lsRect = ls.getBoundingClientRect();
+    const bodyRect = letterBody.getBoundingClientRect();
+    const triggerLine = lsRect.top + ls.clientHeight * 0.72;
+    if (bodyRect.top <= triggerLine) {
+      letterBody.classList.add('visible');
+      letterBodyRevealed = true;
+    }
+  }
+
+  if (scrollTop > 100) {
+    document.getElementById('scrollIndicator').style.opacity = '0';
+  }
+}
+
+// ========== PHOTOS ==========
+function loadPhoto(event, index) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const slot = document.getElementById('slot' + index);
+    // Remove placeholder content
+    const icon = slot.querySelector('.slot-icon');
+    const text = slot.querySelector('.slot-text');
+    if (icon) icon.style.display = 'none';
+    if (text) text.style.display = 'none';
+    // Set image
+    let img = slot.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      slot.appendChild(img);
+    }
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ========== CURSOR SPARKLE ==========
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.97) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.cssText = `left:${e.clientX-10}px; top:${e.clientY-10}px; font-size:0.8rem;`;
+    sp.textContent = ['🌸','✨','💕','🌷','🤍','🌹'][Math.floor(Math.random()*6)];
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  }
+});
+</script>
+</body>
+</html>
